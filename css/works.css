@@ -1,0 +1,168 @@
+/* ================================================================
+   works.css — Worksページ固有スタイル
+   ================================================================ */
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 3rem;
+}
+
+/* FEATURED */
+.featured-work {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--navy);
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  overflow: hidden;
+  margin-bottom: 4rem;
+  transition: border-color var(--transition);
+}
+
+.featured-work:hover {
+  border-color: var(--accent-dim);
+}
+
+.featured-thumb {
+  background: linear-gradient(135deg, #071829, #0e2d52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 3rem;
+  color: rgba(79, 195, 247, 0.25);
+  padding: 3rem;
+  min-height: 280px;
+}
+
+.featured-body {
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.featured-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.featured-desc {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.work-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* COMING SOON */
+.coming-soon-section {
+  margin-top: 2rem;
+}
+
+.coming-soon-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.coming-soon-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.coming-soon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.coming-soon-card {
+  border: 1px dashed var(--navy-light);
+  border-radius: var(--radius-md);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+  min-height: 180px;
+}
+
+.coming-soon-icon {
+  font-size: 2rem;
+  opacity: 0.3;
+}
+
+.coming-soon-text {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--navy-light);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+
+/* ================================================================
+   Responsive — works
+   ================================================================ */
+
+/* Tablet */
+@media (max-width: 900px) {
+  main {
+    padding: 4rem 2rem;
+  }
+
+  .featured-work {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-thumb {
+    min-height: 180px;
+    font-size: 2rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  main {
+    padding: 3rem 1.25rem;
+  }
+
+  .featured-body {
+    padding: 1.5rem;
+  }
+
+  .featured-title {
+    font-size: 1.2rem;
+  }
+
+  .coming-soon-grid {
+    grid-template-columns: 1fr;
+  }
+}

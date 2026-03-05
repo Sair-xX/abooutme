@@ -1,0 +1,378 @@
+/* ================================================================
+   common.css — Modern CSS Reset + 共通スタイル
+   Reset: Andy Bell's Modern CSS Reset
+   https://piccalil.li/blog/a-modern-css-reset/
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   Modern CSS Reset
+   ---------------------------------------------------------------- */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: none;
+  hanging-punctuation: first last;
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+ul, ol {
+  list-style: none;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ----------------------------------------------------------------
+   Design Tokens
+   ---------------------------------------------------------------- */
+
+:root {
+  --navy-deep:  #060e1f;
+  --navy:       #0d1f3c;
+  --navy-mid:   #162d54;
+  --navy-light: #1e3e6e;
+  --accent:     #4fc3f7;
+  --accent-dim: #1a6fa8;
+  --white:      #f0f4ff;
+  --muted:      #7a93b8;
+  --line:       rgba(79, 195, 247, 0.15);
+
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-sans: 'Noto Sans JP', sans-serif;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  --transition: 0.25s ease;
+}
+
+/* ----------------------------------------------------------------
+   Base
+   ---------------------------------------------------------------- */
+
+body {
+  background: var(--navy-deep);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ----------------------------------------------------------------
+   Navigation
+   ---------------------------------------------------------------- */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 3rem;
+  background: rgba(6, 14, 31, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-logo {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  transition: color var(--transition);
+}
+
+.nav-logo:hover {
+  color: #81d4fa;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent);
+}
+
+/* ----------------------------------------------------------------
+   Page Header（About / Works / Contact 共通）
+   ---------------------------------------------------------------- */
+
+.page-header {
+  padding: 10rem 3rem 5rem;
+  background: var(--navy);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: attr(data-title);
+  position: absolute;
+  right: 3rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 10rem;
+  font-weight: 600;
+  color: rgba(79, 195, 247, 0.04);
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumb a {
+  color: var(--accent);
+}
+
+.page-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+}
+
+/* ----------------------------------------------------------------
+   Footer
+   ---------------------------------------------------------------- */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* ----------------------------------------------------------------
+   Section Header
+   ---------------------------------------------------------------- */
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+/* ----------------------------------------------------------------
+   Buttons
+   ---------------------------------------------------------------- */
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 2.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--navy-deep);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: #81d4fa;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1px solid var(--accent-dim);
+  color: var(--accent);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  background: rgba(79, 195, 247, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ----------------------------------------------------------------
+   Work Tags / Links（works・index で共用）
+   ---------------------------------------------------------------- */
+
+.work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.work-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+  background: var(--navy-mid);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+}
+
+.work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition);
+}
+
+.work-link:hover {
+  border-color: var(--accent);
+}
+
+/* アニメーションは js/animation.js で管理 */
+
+
+/* ================================================================
+   Responsive — common
+   ================================================================ */
+
+/* Tablet */
+@media (max-width: 900px) {
+  nav {
+    padding: 1.2rem 2rem;
+  }
+
+  .nav-links {
+    gap: 1.5rem;
+  }
+
+  .page-header {
+    padding: 8rem 2rem 3rem;
+  }
+
+  .page-header::before {
+    font-size: 6rem;
+  }
+
+  footer {
+    padding: 1.5rem 2rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  nav {
+    padding: 1rem 1.25rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+
+  .page-header {
+    padding: 7rem 1.25rem 2.5rem;
+  }
+
+  .page-header::before {
+    display: none;
+  }
+
+  footer {
+    padding: 1.25rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+}
